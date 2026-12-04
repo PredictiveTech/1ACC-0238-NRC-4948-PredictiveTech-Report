@@ -14,7 +14,7 @@
 
 **NRC**
 ### **4948**
-  
+
 <br>
 
 ## **Informe del Trabajo Final**
@@ -36,17 +36,33 @@
 
 ### **Integrantes**
 
-|     Código     | Apellidos y Nombres            |
-|:--------------:|:-------------------------------|
-| **u202317450** | Choy Robles, Vanessa May Lang  |
-|   **u20231a816**   | Valverde Portuguez,Natalia Ximena                  |
-|   **U202412951**   | Seminario Castillo,Diego Vicente                 |
-| **u201916755** | Aiquipa Poma, Sebastian Andres |
+<table align="center" border="0" cellspacing="0" cellpadding="4" style="border:none; border-collapse:collapse; margin:0 auto;">
+  <thead>
+    <tr>
+      <th align="left" style="border:none; padding:4px 16px 4px 0;">Código</th>
+      <th align="left" style="border:none; padding:4px 0;">Apellidos y Nombres</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left" style="border:none; padding:4px 16px 4px 0;">u202317450</td>
+      <td align="left" style="border:none; padding:4px 0;">Choy Robles, Vanessa May Lang</td>
+    </tr>
+    <tr>
+      <td align="left" style="border:none; padding:4px 16px 4px 0;">u20231a816</td>
+      <td align="left" style="border:none; padding:4px 0;">Valverde Portuguez, Natalia Ximena</td>
+    </tr>
+    <tr>
+      <td align="left" style="border:none; padding:4px 16px 4px 0;">u201916755</td>
+      <td align="left" style="border:none; padding:4px 0;">Aiquipa Poma, Sebastian Andres</td>
+    </tr>
+  </tbody>
+</table>
 
 <br>
 
-### **Período 202610**
-### **Setiembre 2026**
+### **Período 202620**
+### **Diciembre 2026**
 
 </div>
 
