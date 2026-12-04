@@ -2515,7 +2515,7 @@ Resumen de commits a `develop` por repositorio durante el Sprint 2 (desde 2026-1
 
 El Sprint 3 completa los reportes de mantenimiento y la gestión de suscripción del Product Backlog en la aplicación Android y en la aplicación Flutter, y reemplaza la cola offline basada en DataStore por una base de datos local Room (SQLite). Con esto, las acciones que un técnico realiza sin conexión y las órdenes de trabajo que consulta quedan guardadas en el dispositivo y se sincronizan cuando regresa la red.
 
-El alcance del sprint son las 10 historias de usuario asignadas al Sprint 3 en el Product Backlog (34 Story Points), más tareas técnicas que no dependen de una historia: la migración a Room, los deep links de las notificaciones push, la refactorización de la arquitectura de la app Flutter, las pruebas automatizadas del backend y las correcciones del AV2 (portada y diagrama C4). El trabajo se organizó con GitFlow en los tres repositorios, con una rama feature/ o fix/ por tarea y Conventional Commits en cada mensaje.
+El alcance del sprint son las 10 historias de usuario asignadas al Sprint 3 en el Product Backlog (34 Story Points), más tareas técnicas que no dependen de una historia: la migración a Room, los deep links de las notificaciones push, la refactorización de la arquitectura de la app Flutter, las pruebas automatizadas del backend y las correcciones del AV2 (portada y diagrama C4). El trabajo se organizó con GitFlow en los tres repositorios, con una rama `feature/` o `fix/` por tarea y Conventional Commits en cada mensaje.
 
 ### 4.2.3.1. Sprint Planning 3
 
@@ -2568,13 +2568,13 @@ La siguiente captura muestra el tablero del Sprint 3 en Trello, con las tareas o
 | 3 | — | Tareas adicionales (US-28, mejora de la entrega anterior) | TK-35 | Android app: Room persistence for offline work | Replace the DataStore queue and the in-memory cache with Room (SQLite): tables pending_operations and work_orders, synced in batches of up to 100 operations. | 10 | Aiquipa P. | Done |
 | 3 | — | Tareas adicionales (US-28) | TK-36 | Android app: offline work order list from Room cache | The list falls back to the Room cache when the network fails and applies pending operations to the cached status. | 6 | Aiquipa P. | Done |
 | 3 | — | Tareas adicionales (US-10) | TK-37 | Android app: technician name and date format | Show the assigned technician's name and format dates in local time on the work order screens. | 2 | Aiquipa P. | Done |
-| 3 | — | Tareas adicionales (TS-08) | TK-38 | Android app: deep links from push notifications | Opening a push notification navigates to the related alert or work order. | 5 | Aiquipa P. | To-Review |
+| 3 | — | Tareas adicionales (TS-08) | TK-38 | Android app: deep links from push notifications | Opening a push notification navigates to the related alert or work order. | 5 | Aiquipa P. | Done |
 | 3 | US-05, US-07, US-08, US-10 | Paridad en Flutter de historias del Sprint 2 | TK-39 | Flutter app: alert detail, work order creation and assignment | Alert detail, work order creation from an alert and assignment to a technician in the Flutter app. | 8 | Aiquipa P. | Done |
 | 3 | — | Tareas adicionales (arquitectura) | TK-40 | Flutter app: application layer, Riverpod and secure session store | Refactor to Clean Architecture with an application layer, Riverpod state management and secure session storage. | 8 | Aiquipa P. | Done |
 | 3 | — | Tareas adicionales (trazabilidad) | TK-41 | Backend: tag TS-02, TS-04 and TS-09 in Javadoc | Document which classes implement each technical story. | 3 | Aiquipa P. | To-do |
 | 3 | — | Tareas adicionales (calidad) | TK-42 | Android app: instrumented tests for Room | androidTest with a file-backed database to prove persistence across process death. | 6 | Aiquipa P. | To-do |
 | 3 | — | Correcciones del informe y artefactos | TK-43 | Report corrections: cover and C4 diagram | Fix the cover; add the Room (SQLite) container, Spring Boot and PostgreSQL on Railway, and both mobile apps to the C4 diagrams. | 8 | Aiquipa P. | To-do |
-| 3 | — | Distribución de la app | TK-44 | Firebase App Distribution | Build the release APK, upload it to Firebase App Distribution and invite testers. | 6 | Aiquipa P. | To-do |
+| 3 | — | Distribución de la app | TK-44 | Firebase App Distribution | Build the release APK, upload it to Firebase App Distribution and invite testers. | 6 | Aiquipa P. | Done |
 
 ### 4.2.3.4. Development Evidence for Sprint Review
 
@@ -2596,7 +2596,7 @@ El Sprint 3 se implementó en los tres repositorios de la organización Predicti
 
 ### 4.2.3.5. Testing Suite Evidence for Sprint Review
 
-En el Sprint 3 el backend suma 24 archivos de pruebas nuevos (commit `4def35a`) que cubren reportes, suscripción y sincronización offline, y la app Android agrega pruebas para la lista de órdenes de trabajo servida desde la base de datos Room. Además, el 2026-12-01 se ejecutó una prueba manual del flujo offline en un emulador Pixel 8 con la API 35, inspeccionando la base de datos con Database Inspector.
+En el Sprint 3 el backend suma 24 archivos de pruebas nuevos (commit `4def35a`) que cubren reportes, suscripción y sincronización offline, y la app Android agrega pruebas para la lista de órdenes de trabajo servida desde la base de datos Room y la app Flutter alcanza 118 pruebas. Además, el 2026-12-01 se ejecutó una prueba manual del flujo offline en un emulador Pixel 8 con la API 35, inspeccionando la base de datos con Database Inspector.
 
 #### Backend (predictivemaintain-backend)
 
@@ -2614,6 +2614,8 @@ Pruebas unitarias con JUnit 5. Estas son las clases principales agregadas en el 
 | AssetDeactivationTest | Baja lógica de un activo y manejo de órdenes abiertas (US-13) |
 | ReadingIngestionGuardsTest | Validaciones en la ingesta de lecturas de sensores (TS-01) |
 
+Los 24 archivos nuevos y la actualización del README están en la rama `test/sprint3-coverage`.
+
 #### Android App Kotlin (predictivemaintain-android-app)
 
 Pruebas unitarias con JUnit 4 y kotlinx-coroutines-test. Para la corrección de la lista offline (TK-36) se agregaron cuatro pruebas, que verifican lo siguiente:
@@ -2622,6 +2624,10 @@ Pruebas unitarias con JUnit 4 y kotlinx-coroutines-test. Para la corrección de 
 - Un refresco fallido no borra ni sobrescribe las filas del caché.
 - Una orden con una operación COMPLETE en cola aparece como Completed en la lista.
 - Cada fallo offline al iniciar o completar una orden termina en una operación en cola.
+
+#### Flutter App (predictivemaintain_flutter_app)
+
+La suite de la app Flutter pasó de 5 pruebas en el Sprint 2 a 118 en el Sprint 3, con 0 fallos (`flutter test`), y `flutter analyze` no reporta problemas.
 
 #### Pruebas manuales del flujo offline (US-28)
 
@@ -2634,6 +2640,20 @@ Se verificó la persistencia en Room con el rol Técnico, en modo avión, sobre 
 | 3 | Completar la orden sin conexión y sin foto | Se agrega una fila COMPLETE con el resumen, y el detalle muestra Completed con el aviso de guardado en el dispositivo. Aprobado |
 | 4 | Restablecer la conexión | La tabla queda vacía y la orden figura como Completed en el servidor. Aprobado |
 | 5 | Completar una orden con foto adjunta sin conexión | La app informa que la foto no puede subirse y pide quitarla para completar offline. Limitación conocida |
+
+#### Pruebas manuales del build de release (Android)
+
+El 2026-12-04 se compiló el APK de release con `./gradlew assembleRelease`, firmado con un keystore propio y sin minificación, y se probó en el emulador Pixel 8 con la API 35 contra el backend de Railway.
+
+| # | Caso | Resultado |
+| --- | --- | --- |
+| 1 | Generar una alerta con el simulador de máquinas, crear la orden de trabajo y asignarla a un técnico | Aprobado |
+| 2 | Flujo offline con Room: iniciar y completar una orden en modo avión, cerrar la app y reabrirla | Aprobado |
+| 3 | Pantallas de consumo y cambio de plan de la suscripción | Aprobado |
+| 4 | Exportar el reporte en CSV desde la comparación de activos | Aprobado. El archivo `maintenance-history_2026-11-04_2026-12-04.csv` se guarda en Descargas, con encabezados y los eventos de los activos seleccionados |
+| 5 | Tocar la notificación push de una alerta con la app abierta, en segundo plano y cerrada | Aprobado. En los tres casos abre el detalle de la alerta (TK-38) |
+
+
 
 #### Commits de pruebas
 
@@ -2653,6 +2673,10 @@ El recorrido del Sprint 3 muestra los reportes y la suscripción en la app Andro
 ![Android: disponibilidad e historial de fallas de un activo (US-14)](img/evidencia_sprint3_02.jpeg)
 
 *Evidencia 2. Android: disponibilidad e historial de fallas de un activo (US-14). Cuenta: Jefe.*
+
+![Android: exportación del reporte en CSV, menú de compartir (US-16)](img/evidencia_sprint3_03.jpeg)
+
+*Evidencia 3. Android: exportación del reporte en CSV, menú de compartir (US-16). Cuenta: Jefe.*
 
 ![Android: consumo actual de la suscripción (US-18)](img/evidencia_sprint3_04.jpeg)
 
@@ -2685,6 +2709,14 @@ El recorrido del Sprint 3 muestra los reportes y la suscripción en la app Andro
 ![Android: al reconectar, tabla `pending_operations` vacía y orden en Completed](img/evidencia_sprint3_13.jpeg)
 
 *Evidencia 13. Android: al reconectar, tabla `pending_operations` vacía y orden en Completed. Cuenta: Técnico.*
+
+![Android: alerta abierta al tocar la notificación push (TK-38)](img/evidencia_sprint3_14.jpeg)
+
+*Evidencia 14. Android: alerta de PUMP-001 abierta directamente al tocar la notificación push (TK-38). Cuenta: Jefe.*
+
+![Flutter: lista de activos con acceso a Comparar activos y navegación inferior](img/evidencia_flutter_06.jpeg)
+
+*Evidencia 15. Flutter: lista de activos con acceso a Comparar activos y las pestañas Activos, Alertas, Órdenes, Suscripción y Perfil. Cuenta: Jefe.*
 
 
 ### 4.2.3.7. Services Documentation Evidence for Sprint Review
@@ -2727,7 +2759,7 @@ Commit de documentación del Sprint 3 en el backend: `4def35a`, que actualiza el
 
 ### 4.2.3.8. Software Deployment Evidence for Sprint Review
 
-En el Sprint 3 el backend y el Landing Page continúan desplegados. La distribución de las aplicaciones móviles mediante Firebase App Distribution, planificada en la tarea TK-44, no se completó en este sprint.
+En el Sprint 3 el backend y el Landing Page continúan desplegados, y la app Android se distribuye mediante Firebase App Distribution (TK-44). El 2026-12-04 se integró `develop` a `main` en los tres repositorios de código; en el backend, el merge es el commit `cd94f14`.
 
 **Backend.** Sigue desplegado en Railway con PostgreSQL 16 y redespliegue automático en cada push a `main`.
 
@@ -2739,20 +2771,17 @@ En el Sprint 3 el backend y el Landing Page continúan desplegados. La distribuc
 
 **Firebase Cloud Messaging.** El proyecto `predictivemaintain-be84b` sigue enviando las notificaciones push a la app Android. Las credenciales de servicio permanecen solo como variable de entorno en Railway.
 
-**Aplicación Android (Kotlin).** Durante el Sprint 3 se compiló y probó localmente desde Android Studio, en un emulador Pixel 8 con la API 35. La distribución por Firebase App Distribution queda pendiente.
+**Aplicación Android (Kotlin).** El APK de release se genera con `./gradlew assembleRelease`, firmado con un keystore propio cuyas credenciales se leen del archivo `gradle.properties` personal y no del repositorio. La minificación (R8) permanece desactivada. Antes de distribuirlo se validó en el emulador Pixel 8 con la API 35 (ver 4.2.3.5). El 2026-12-04 se subió a Firebase App Distribution como versión 1.0 (1), con la nota "Versión final del Sprint 3" y un tester invitado.
 
-**Aplicación Flutter.** Se ejecuta localmente contra el backend de Railway, como en el Sprint 2. La compilación para iOS sigue sin estar disponible porque requiere macOS y Xcode.
+![Release 1.0 (1) en Firebase App Distribution](img/firebase_app_distribution.png)
+
+*Figura. Release 1.0 (1) de la app Android en Firebase App Distribution, con un tester invitado.*
+
+
 
 ### 4.2.3.9. Team Collaboration Insights during Sprint
 
 Resumen de commits a `develop` por repositorio durante el Sprint 3 (desde el 2026-11-16), obtenido con `git log` y `git shortlog -sn`:
-
-| Repositorio | Aiquipa P. | Choy R. | Valverde N. | Total |
-| --- | --- | --- | --- | --- |
-| Backend | 1 | 0 | 0 | 1 |
-| Android App | 7 | 0 | 0 | 7 |
-| Flutter App | 3 | 0 | 0 | 3 |
-| Total | 11 | 0 | 0 | 11 |
 
 Los conteos no incluyen los commits de merge. Los siete commits de la app Android incluyen los dos de la rama `fix/offline-work-order-list`, integrada a `develop` el 2026-12-04.
 
