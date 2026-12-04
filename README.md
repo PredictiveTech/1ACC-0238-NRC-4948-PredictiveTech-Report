@@ -3030,12 +3030,11 @@ Este video resume el proceso de trabajo del equipo PredictiveTech durante el des
 | :--- |:--------------:|
 | Testimonio — Aiquipa P. |  0:00 - 01:02  |
 | Testimonio — Choy R. | 01:02 - 02:20  |
-| Testimonio — Seminario D. | 02:20 - 04:02  |
 | Testimonio — Valverde N. | 04:02 - 04:54  |
 
-* **Duración:** [completar: mm:ss]
-* **URL (OneDrive):** [upc-pre-202620-1acc0238-4948-predictivetech-about-the-team-av2.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u201916755_upc_edu_pe/IQCty3Dde8NETaYUni_9thkrAbpRiD21powM5HNH9th_jFw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=bqKMWa)
-* **URL (YouTube):** https://youtu.be/Sd-DRtSg0sU
+* **Duración:** [04:00]
+* **URL (OneDrive):** [upc-pre-202620-1acc0238-4948-predictivetech-about-the-team-av2.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u201916755_upc_edu_pe/IQCtEonrnnF_Q4aDS-f_nyZlATlB2WG9Dw6ZKk36fDX6hEA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=jEse7O)
+* **URL (YouTube):** https://youtu.be/MFhdyjT4E3o
 
 ![Cuadro representativo del video About-the-Team](assets/cap4/video_about_the_team_screenshot.png)
 
