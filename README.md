@@ -2530,6 +2530,20 @@ El alcance del sprint son las 10 historias de usuario asignadas al Sprint 3 en e
   - **This will be confirmed when** a manager can compare asset availability, export the report as CSV and review subscription usage and plan changes, and when a technician can start and complete a work order offline, restart the app, and see it synced once the connection returns.
 * **Sprint 3 Velocity:** 34 Story Points
 * **Sum of Story Points:** 34 Story Points (US-14: 5, TS-07: 5, US-15: 5, US-16: 3, US-12: 2, US-13: 3, US-17: 3, TS-09: 3, US-18: 2, US-19: 3)
+
+### 4.2.3.2. Aspect Leaders and Collaborators (LACX Matrix)
+
+En el Sprint 3 se consideran seis aspectos: el Landing Page, los Web Services del backend, la aplicación Android (Kotlin), la aplicación Flutter, la validación y las pruebas, y el informe con sus artefactos. Este último se agrega porque el TB2 exige corregir la carátula y el diagrama C4 del AV2.
+
+| Team Member (Last Name, First Name) | GitHub Username | Landing Page (L/C) | Backend Web Services (L/C) | Android App — Kotlin (L/C) | Flutter App (L/C) | Validation & Testing (L/C) | Report & Artifacts (L/C) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Aiquipa Poma, Sebastian Andres | S-aiquipa | C | L | L | L | L | C |
+| Choy Robles, Vanessa May Lang | VMLCR | L | C | C | C | C | L |
+| Valverde Portuguez, Natalia Ximena | NatValverde15 | C | C | C | C | C | C |
+
+
+
+
 ## 4.3. Validation Interviews
 
 ### 4.3.1. Diseño de Entrevistas
