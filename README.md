@@ -2666,55 +2666,55 @@ El 2026-12-04 se compiló el APK de release con `./gradlew assembleRelease`, fir
 
 El recorrido del Sprint 3 muestra los reportes y la suscripción en la app Android con la cuenta de Jefe de Mantenimiento, y el trabajo offline del Técnico con la base de datos Room visible en el inspector. Las capturas se tomaron con datos reales del backend desplegado en Railway.
 
-![Android: comparación de desempeño entre activos (US-15)](img/evidencia_sprint3_01.jpeg)
+![Android: comparación de desempeño entre activos (US-15)](assets/cap4/sprint3/evidencia_sprint3_01.jpeg)
 
 *Evidencia 1. Android: comparación de desempeño entre activos (US-15). Cuenta: Jefe.*
 
-![Android: disponibilidad e historial de fallas de un activo (US-14)](img/evidencia_sprint3_02.jpeg)
+![Android: disponibilidad e historial de fallas de un activo (US-14)](assets/cap4/sprint3/evidencia_sprint3_02.jpeg)
 
 *Evidencia 2. Android: disponibilidad e historial de fallas de un activo (US-14). Cuenta: Jefe.*
 
-![Android: exportación del reporte en CSV, menú de compartir (US-16)](img/evidencia_sprint3_03.jpeg)
+![Android: exportación del reporte en CSV, menú de compartir (US-16)](assets/cap4/sprint3/evidencia_sprint3_03.jpeg)
 
 *Evidencia 3. Android: exportación del reporte en CSV, menú de compartir (US-16). Cuenta: Jefe.*
 
-![Android: consumo actual de la suscripción (US-18)](img/evidencia_sprint3_04.jpeg)
+![Android: consumo actual de la suscripción (US-18)](assets/cap4/sprint3/evidencia_sprint3_04.jpeg)
 
 *Evidencia 4. Android: consumo actual de la suscripción (US-18). Cuenta: Jefe.*
 
-![Android: cambio de plan (US-17)](img/evidencia_sprint3_05.jpeg)
+![Android: cambio de plan (US-17)](assets/cap4/sprint3/evidencia_sprint3_05.jpeg)
 
 *Evidencia 5. Android: cambio de plan (US-17). Cuenta: Jefe.*
 
-![Android: orden In progress sin conexión, con el banner de acción pendiente y el nombre del técnico (US-28, TK-37)](img/evidencia_sprint3_08.jpeg)
+![Android: orden In progress sin conexión, con el banner de acción pendiente y el nombre del técnico (US-28, TK-37)](assets/cap4/sprint3/evidencia_sprint3_08.jpeg)
 
 *Evidencia 8. Android: orden In progress sin conexión, con el banner de acción pendiente y el nombre del técnico (US-28, TK-37). Cuenta: Técnico.*
 
-![Android: tabla `pending_operations` con las filas START y COMPLETE en Database Inspector](img/evidencia_sprint3_09.jpeg)
+![Android: tabla `pending_operations` con las filas START y COMPLETE en Database Inspector](assets/cap4/sprint3/evidencia_sprint3_09.jpeg)
 
 *Evidencia 9. Android: tabla `pending_operations` con las filas START y COMPLETE en Database Inspector. Cuenta: Técnico.*
 
-![Android: carpeta `databases` del dispositivo con `predictivemaintain.db`, `-shm` y `-wal` en Device Explorer](img/evidencia_sprint3_10.jpeg)
+![Android: carpeta `databases` del dispositivo con `predictivemaintain.db`, `-shm` y `-wal` en Device Explorer](assets/cap4/sprint3/evidencia_sprint3_10.jpeg)
 
 *Evidencia 10. Android: carpeta `databases` del dispositivo con `predictivemaintain.db`, `-shm` y `-wal` en Device Explorer. Cuenta: Técnico.*
 
-![Android: después de cerrar la app a la fuerza, la orden sigue visible en la lista sin conexión (TK-36)](img/evidencia_sprint3_11.jpeg)
+![Android: después de cerrar la app a la fuerza, la orden sigue visible en la lista sin conexión (TK-36)](assets/cap4/sprint3/evidencia_sprint3_11.jpeg)
 
 *Evidencia 11. Android: después de cerrar la app a la fuerza, la orden sigue visible en la lista sin conexión (TK-36). Cuenta: Técnico.*
 
-![Android: aviso de que la foto no puede subirse sin conexión](img/evidencia_sprint3_12.jpeg)
+![Android: aviso de que la foto no puede subirse sin conexión](assets/cap4/sprint3/evidencia_sprint3_12.jpeg)
 
 *Evidencia 12. Android: aviso de que la foto no puede subirse sin conexión. Cuenta: Técnico.*
 
-![Android: al reconectar, tabla `pending_operations` vacía y orden en Completed](img/evidencia_sprint3_13.jpeg)
+![Android: al reconectar, tabla `pending_operations` vacía y orden en Completed](assets/cap4/sprint3/evidencia_sprint3_13.jpeg)
 
 *Evidencia 13. Android: al reconectar, tabla `pending_operations` vacía y orden en Completed. Cuenta: Técnico.*
 
-![Android: alerta abierta al tocar la notificación push (TK-38)](img/evidencia_sprint3_14.jpeg)
+![Android: alerta abierta al tocar la notificación push (TK-38)](assets/cap4/sprint3/evidencia_sprint3_14.jpeg)
 
 *Evidencia 14. Android: alerta de PUMP-001 abierta directamente al tocar la notificación push (TK-38). Cuenta: Jefe.*
 
-![Flutter: lista de activos con acceso a Comparar activos y navegación inferior](img/evidencia_flutter_06.jpeg)
+![Flutter: lista de activos con acceso a Comparar activos y navegación inferior](assets/cap4/sprint3/evidencia_flutter_06.jpeg)
 
 *Evidencia 15. Flutter: lista de activos con acceso a Comparar activos y las pestañas Activos, Alertas, Órdenes, Suscripción y Perfil. Cuenta: Jefe.*
 
@@ -2773,7 +2773,7 @@ En el Sprint 3 el backend y el Landing Page continúan desplegados, y la app And
 
 **Aplicación Android (Kotlin).** El APK de release se genera con `./gradlew assembleRelease`, firmado con un keystore propio cuyas credenciales se leen del archivo `gradle.properties` personal y no del repositorio. La minificación (R8) permanece desactivada. Antes de distribuirlo se validó en el emulador Pixel 8 con la API 35 (ver 4.2.3.5). El 2026-12-04 se subió a Firebase App Distribution como versión 1.0 (1), con la nota "Versión final del Sprint 3" y un tester invitado.
 
-![Release 1.0 (1) en Firebase App Distribution](img/firebase_app_distribution.png)
+![Release 1.0 (1) en Firebase App Distribution](assets/cap4/sprint3/firebase_app_distribution.png)
 
 *Figura. Release 1.0 (1) de la app Android en Firebase App Distribution, con un tester invitado.*
 
@@ -2785,15 +2785,15 @@ Resumen de commits a `develop` por repositorio durante el Sprint 3 (desde el 202
 
 Los conteos no incluyen los commits de merge. Los siete commits de la app Android incluyen los dos de la rama `fix/offline-work-order-list`, integrada a `develop` el 2026-12-04.
 
-![Contributors del repositorio predictivemaintain-backend](img/insights_backend.png)
+![Contributors del repositorio predictivemaintain-backend](assets/cap4/sprint3/insights_backend.png)
 
 *Figura. Contributors del backend durante el Sprint 3.*
 
-![Contributors del repositorio predictivemaintain-android-app](img/insights_android.png)
+![Contributors del repositorio predictivemaintain-android-app](assets/cap4/sprint3/insights_android.png)
 
 *Figura. Contributors de la app Android durante el Sprint 3.*
 
-![Contributors del repositorio predictivemaintain_flutter_app](img/insights_flutter.png)
+![Contributors del repositorio predictivemaintain_flutter_app](assets/cap4/sprint3/insights_flutter.png)
 
 *Figura. Contributors de la app Flutter durante el Sprint 3.*
 
