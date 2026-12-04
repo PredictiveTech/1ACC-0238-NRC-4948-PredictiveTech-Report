@@ -2517,8 +2517,19 @@ El Sprint 3 completa los reportes de mantenimiento y la gestión de suscripción
 
 El alcance del sprint son las 10 historias de usuario asignadas al Sprint 3 en el Product Backlog (34 Story Points), más tareas técnicas que no dependen de una historia: la migración a Room, los deep links de las notificaciones push, la refactorización de la arquitectura de la app Flutter, las pruebas automatizadas del backend y las correcciones del AV2 (portada y diagrama C4). El trabajo se organizó con GitFlow en los tres repositorios, con una rama `feature/` o `fix/` por tarea y Conventional Commits en cada mensaje.
 
+### 4.2.3.1. Sprint Planning 3
 
-
+* **Sprint #:** 3
+* **Date:** 2026-11-20
+* **Location:** Virtual (Discord)
+* **Prepared By:** Aiquipa Poma, Sebastian Andres
+* **Attendees:** Aiquipa Poma, Sebastian Andres / Choy Robles, Vanessa May Lang / Valverde Portuguez, Natalia Ximena.
+* **Sprint Goal:**
+  - **Our focus is on** completing maintenance reporting and subscription management for Maintenance Managers on both mobile apps, and on making offline work order management durable on the Technician's device.
+  - **We believe it delivers** decision-ready availability and performance data to Maintenance Managers and uninterrupted work order handling to Technicians without connectivity.
+  - **This will be confirmed when** a manager can compare asset availability, export the report as CSV and review subscription usage and plan changes, and when a technician can start and complete a work order offline, restart the app, and see it synced once the connection returns.
+* **Sprint 3 Velocity:** 34 Story Points
+* **Sum of Story Points:** 34 Story Points (US-14: 5, TS-07: 5, US-15: 5, US-16: 3, US-12: 2, US-13: 3, US-17: 3, TS-09: 3, US-18: 2, US-19: 3)
 ## 4.3. Validation Interviews
 
 ### 4.3.1. Diseño de Entrevistas
