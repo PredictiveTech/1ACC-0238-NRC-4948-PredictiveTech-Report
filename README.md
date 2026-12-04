@@ -2515,15 +2515,15 @@ Resumen de commits a `develop` por repositorio durante el Sprint 2 (desde 2026-1
 
 El Sprint 3 completa los reportes de mantenimiento y la gestión de suscripción del Product Backlog en la aplicación Android y en la aplicación Flutter, y reemplaza la cola offline basada en DataStore por una base de datos local Room (SQLite). Con esto, las acciones que un técnico realiza sin conexión y las órdenes de trabajo que consulta quedan guardadas en el dispositivo y se sincronizan cuando regresa la red.
 
-El alcance del sprint son las 10 historias de usuario asignadas al Sprint 3 en el Product Backlog (34 Story Points), más tareas técnicas que no dependen de una historia: la migración a Room, los deep links de las notificaciones push, la refactorización de la arquitectura de la app Flutter, las pruebas automatizadas del backend y las correcciones del AV2 (portada y diagrama C4). El trabajo se organizó con GitFlow en los tres repositorios, con una rama `feature/` o `fix/` por tarea y Conventional Commits en cada mensaje.
+El alcance del sprint son las 10 historias de usuario asignadas al Sprint 3 en el Product Backlog (34 Story Points), más tareas técnicas que no dependen de una historia: la migración a Room, los deep links de las notificaciones push, la refactorización de la arquitectura de la app Flutter, las pruebas automatizadas del backend y las correcciones del AV2 (portada y diagrama C4). El trabajo se organizó con GitFlow en los tres repositorios, con una rama feature/ o fix/ por tarea y Conventional Commits en cada mensaje.
 
 ### 4.2.3.1. Sprint Planning 3
 
 * **Sprint #:** 3
-* **Date:** 2026-11-20
+* **Date:** 2026-11-16
 * **Location:** Virtual (Discord)
 * **Prepared By:** Aiquipa Poma, Sebastian Andres
-* **Attendees:** Aiquipa Poma, Sebastian Andres / Choy Robles, Vanessa May Lang / Valverde Portuguez, Natalia Ximena.
+* **Attendees:** Aiquipa Poma, Sebastian Andres / Choy Robles, Vanessa May Lang / Valverde Portuguez, Natalia Ximena
 * **Sprint Goal:**
   - **Our focus is on** completing maintenance reporting and subscription management for Maintenance Managers on both mobile apps, and on making offline work order management durable on the Technician's device.
   - **We believe it delivers** decision-ready availability and performance data to Maintenance Managers and uninterrupted work order handling to Technicians without connectivity.
@@ -2537,9 +2537,9 @@ En el Sprint 3 se consideran seis aspectos: el Landing Page, los Web Services de
 
 | Team Member (Last Name, First Name) | GitHub Username | Landing Page (L/C) | Backend Web Services (L/C) | Android App — Kotlin (L/C) | Flutter App (L/C) | Validation & Testing (L/C) | Report & Artifacts (L/C) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Aiquipa Poma, Sebastian Andres | S-aiquipa | C | L | L | L | L | C |
-| Choy Robles, Vanessa May Lang | VMLCR | L | C | C | C | C | L |
-| Valverde Portuguez, Natalia Ximena | NatValverde15 | C | C | C | C | C | C |
+| Aiquipa Poma, Sebastian Andres | S-aiquipa | L | L | L | L | L | L |
+| Choy Robles, Vanessa May Lang | VMLCR | — | — | — | — | — | — |
+| Valverde Portuguez, Natalia Ximena | NatValverde15 | — | — | — | — | — | — |
 
 ### 4.2.3.3. Sprint Backlog 3
 
@@ -2549,7 +2549,7 @@ La siguiente captura muestra el tablero del Sprint 3 en Trello, con las tareas o
 
 ![Tablero del Sprint 3 en Trello](assets/cap4/sprint3/sprint3-backlog-trello.png)
 
-*Figura. Tablero del Sprint 3 en Trello. Enlace público: (https://trello.com/invite/b/6aadc4483d2842e7b775c223/ATTI70216e52023a7c3de8fed1ec18f6956cE6A813DF/product-backlog-predictivetech-sprint-3)
+*Figura. Tablero del Sprint 3 en Trello. Enlace público: (https://trello.com/invite/b/6aadc4483d2842e7b775c223/ATTI70216e52023a7c3de8fed1ec18f6956cE6A813DF/product-backlog-predictivetech-sprint-3)*
 
 | Sprint # | User Story Id | User Story Title | Work-Item Id | Work-Item Title | Description | Estimation (Hours) | Assigned To | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2571,9 +2571,9 @@ La siguiente captura muestra el tablero del Sprint 3 en Trello, con las tareas o
 | 3 | — | Tareas adicionales (TS-08) | TK-38 | Android app: deep links from push notifications | Opening a push notification navigates to the related alert or work order. | 5 | Aiquipa P. | To-Review |
 | 3 | US-05, US-07, US-08, US-10 | Paridad en Flutter de historias del Sprint 2 | TK-39 | Flutter app: alert detail, work order creation and assignment | Alert detail, work order creation from an alert and assignment to a technician in the Flutter app. | 8 | Aiquipa P. | Done |
 | 3 | — | Tareas adicionales (arquitectura) | TK-40 | Flutter app: application layer, Riverpod and secure session store | Refactor to Clean Architecture with an application layer, Riverpod state management and secure session storage. | 8 | Aiquipa P. | Done |
-| 3 | — | Tareas adicionales (trazabilidad) | TK-41 | Backend: tag TS-02, TS-04 and TS-09 in Javadoc | Document which classes implement each technical story. | 3 | Valverde N. | To-do |
-| 3 | — | Tareas adicionales (calidad) | TK-42 | Android app: instrumented tests for Room | androidTest with a file-backed database to prove persistence across process death. | 6 | Valverde N. | To-do |
-| 3 | — | Correcciones del informe y artefactos | TK-43 | Report corrections: cover and C4 diagram | Fix the cover; add the Room (SQLite) container, Spring Boot and PostgreSQL on Railway, and both mobile apps to the C4 diagrams. | 8 | Choy R. | To-do |
+| 3 | — | Tareas adicionales (trazabilidad) | TK-41 | Backend: tag TS-02, TS-04 and TS-09 in Javadoc | Document which classes implement each technical story. | 3 | Aiquipa P. | To-do |
+| 3 | — | Tareas adicionales (calidad) | TK-42 | Android app: instrumented tests for Room | androidTest with a file-backed database to prove persistence across process death. | 6 | Aiquipa P. | To-do |
+| 3 | — | Correcciones del informe y artefactos | TK-43 | Report corrections: cover and C4 diagram | Fix the cover; add the Room (SQLite) container, Spring Boot and PostgreSQL on Railway, and both mobile apps to the C4 diagrams. | 8 | Aiquipa P. | To-do |
 | 3 | — | Distribución de la app | TK-44 | Firebase App Distribution | Build the release APK, upload it to Firebase App Distribution and invite testers. | 6 | Aiquipa P. | To-do |
 
 ## 4.3. Validation Interviews
