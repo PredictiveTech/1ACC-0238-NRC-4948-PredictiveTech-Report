@@ -2541,8 +2541,40 @@ En el Sprint 3 se consideran seis aspectos: el Landing Page, los Web Services de
 | Choy Robles, Vanessa May Lang | VMLCR | L | C | C | C | C | L |
 | Valverde Portuguez, Natalia Ximena | NatValverde15 | C | C | C | C | C | C |
 
+### 4.2.3.3. Sprint Backlog 3
 
+El objetivo del Sprint 3 es entregar reportes de disponibilidad y desempeño, gestión de suscripción y administración de activos para el Jefe de Mantenimiento, y volver duradero el trabajo offline del Técnico. Se asignan 10 historias de usuario (34 Story Points) y 10 tareas adicionales que no dependen de una historia.
 
+La siguiente captura muestra el tablero del Sprint 3 en Trello, con las tareas organizadas por estado (To-do, In-Process, To-Review y Done).
+
+![Tablero del Sprint 3 en Trello](assets/cap4/sprint3/sprint3-backlog-trello.png)
+
+*Figura. Tablero del Sprint 3 en Trello. Enlace público: (https://trello.com/invite/b/6aadc4483d2842e7b775c223/ATTI70216e52023a7c3de8fed1ec18f6956cE6A813DF/product-backlog-predictivetech-sprint-3)
+
+| Sprint # | User Story Id | User Story Title | Work-Item Id | Work-Item Title | Description | Estimation (Hours) | Assigned To | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | US-14 | Consultar historial de fallas y disponibilidad de un activo | TK-23 | Android app: availability and failure history screen | Screen that shows an asset's failure history and availability percentage for a selectable period, consuming the reports endpoint. | 8 | Aiquipa P. | Done |
+| 3 | US-14 | Consultar historial de fallas y disponibilidad de un activo | TK-24 | Flutter app: asset reports screen | Reports screen for the Maintenance Manager with the same availability data, connected to the backend. | 6 | Aiquipa P. | Done |
+| 3 | TS-07 | Cálculo de disponibilidad histórica de activos | TK-25 | Backend: tests for availability and report export | Unit and controller tests for AvailabilityCalculatorTest, ReportsControllerTest and ReportCsvAssemblerTest. | 6 | Aiquipa P. | Done |
+| 3 | US-15 | Generar reporte comparativo de desempeño entre activos | TK-26 | Android app: asset comparison screen | Screen that compares availability and performance between selected assets. | 6 | Aiquipa P. | Done |
+| 3 | US-16 | Exportar reporte histórico de mantenimiento | TK-27 | Android app: CSV export | Export the report as CSV with CsvFileSaver: MediaStore on Android 10+, app-specific storage on Android 8 to 9. | 6 | Aiquipa P. | Done |
+| 3 | US-12 | Editar ficha de un activo existente | TK-28 | Flutter app: asset edit screen | Edit form with preloaded data; the asset code is not editable. | 4 | Aiquipa P. | Done |
+| 3 | US-13 | Dar de baja un activo del monitoreo | TK-29 | Flutter app: asset deactivation and backend test | Deactivation with confirmation and handling of open work orders; AssetDeactivationTest in the backend. | 5 | Aiquipa P. | Done |
+| 3 | US-17 | Actualizar plan de suscripción según volumen de activos | TK-30 | Android app: plan change screen | Screen to upgrade or downgrade the subscription plan according to the number of assets. | 6 | Aiquipa P. | Done |
+| 3 | US-17 | Actualizar plan de suscripción según volumen de activos | TK-31 | Flutter app: subscription screens | Usage, plan change and expiry notice screens for the Maintenance Manager. | 6 | Aiquipa P. | Done |
+| 3 | TS-09 | Validación de límite de plan de suscripción | TK-32 | Backend: plan change validation tests | SubscriptionPlanChangeTest: a downgrade below current usage returns 409. | 4 | Aiquipa P. | To-Review |
+| 3 | US-18 | Consultar consumo actual de la suscripción | TK-33 | Android app: subscription usage screen | Screen that shows registered assets against the plan limit. | 4 | Aiquipa P. | Done |
+| 3 | US-19 | Recibir notificación de vencimiento de suscripción | TK-34 | Android app: expiry notice and backend job test | Expiry screen in the app; SubscriptionExpiryNoticeJobTest for the notice job. | 5 | Aiquipa P. | Done |
+| 3 | — | Tareas adicionales (US-28, mejora de la entrega anterior) | TK-35 | Android app: Room persistence for offline work | Replace the DataStore queue and the in-memory cache with Room (SQLite): tables pending_operations and work_orders, synced in batches of up to 100 operations. | 10 | Aiquipa P. | Done |
+| 3 | — | Tareas adicionales (US-28) | TK-36 | Android app: offline work order list from Room cache | The list falls back to the Room cache when the network fails and applies pending operations to the cached status. | 6 | Aiquipa P. | Done |
+| 3 | — | Tareas adicionales (US-10) | TK-37 | Android app: technician name and date format | Show the assigned technician's name and format dates in local time on the work order screens. | 2 | Aiquipa P. | Done |
+| 3 | — | Tareas adicionales (TS-08) | TK-38 | Android app: deep links from push notifications | Opening a push notification navigates to the related alert or work order. | 5 | Aiquipa P. | To-Review |
+| 3 | US-05, US-07, US-08, US-10 | Paridad en Flutter de historias del Sprint 2 | TK-39 | Flutter app: alert detail, work order creation and assignment | Alert detail, work order creation from an alert and assignment to a technician in the Flutter app. | 8 | Aiquipa P. | Done |
+| 3 | — | Tareas adicionales (arquitectura) | TK-40 | Flutter app: application layer, Riverpod and secure session store | Refactor to Clean Architecture with an application layer, Riverpod state management and secure session storage. | 8 | Aiquipa P. | Done |
+| 3 | — | Tareas adicionales (trazabilidad) | TK-41 | Backend: tag TS-02, TS-04 and TS-09 in Javadoc | Document which classes implement each technical story. | 3 | Valverde N. | To-do |
+| 3 | — | Tareas adicionales (calidad) | TK-42 | Android app: instrumented tests for Room | androidTest with a file-backed database to prove persistence across process death. | 6 | Valverde N. | To-do |
+| 3 | — | Correcciones del informe y artefactos | TK-43 | Report corrections: cover and C4 diagram | Fix the cover; add the Room (SQLite) container, Spring Boot and PostgreSQL on Railway, and both mobile apps to the C4 diagrams. | 8 | Choy R. | To-do |
+| 3 | — | Distribución de la app | TK-44 | Firebase App Distribution | Build the release APK, upload it to Firebase App Distribution and invite testers. | 6 | Aiquipa P. | To-do |
 
 ## 4.3. Validation Interviews
 
