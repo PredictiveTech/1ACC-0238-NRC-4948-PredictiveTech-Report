@@ -2511,6 +2511,13 @@ Resumen de commits a `develop` por repositorio durante el Sprint 2 (desde 2026-1
 ![GitHub Insights - Android App](assets/cap4/github_insights_android_sprint2.png)
 ![GitHub Insights - Flutter App](assets/cap4/github_insights_flutter_sprint2.png)
 
+### 4.2.2. Sprint 3
+
+El Sprint 3 completa los reportes de mantenimiento y la gestión de suscripción del Product Backlog en la aplicación Android y en la aplicación Flutter, y reemplaza la cola offline basada en DataStore por una base de datos local Room (SQLite). Con esto, las acciones que un técnico realiza sin conexión y las órdenes de trabajo que consulta quedan guardadas en el dispositivo y se sincronizan cuando regresa la red.
+
+El alcance del sprint son las 10 historias de usuario asignadas al Sprint 3 en el Product Backlog (34 Story Points), más tareas técnicas que no dependen de una historia: la migración a Room, los deep links de las notificaciones push, la refactorización de la arquitectura de la app Flutter, las pruebas automatizadas del backend y las correcciones del AV2 (portada y diagrama C4). El trabajo se organizó con GitFlow en los tres repositorios, con una rama `feature/` o `fix/` por tarea y Conventional Commits en cada mensaje.
+
+
 
 ## 4.3. Validation Interviews
 
