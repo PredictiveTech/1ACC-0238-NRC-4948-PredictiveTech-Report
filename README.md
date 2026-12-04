@@ -2511,6 +2511,292 @@ Resumen de commits a `develop` por repositorio durante el Sprint 2 (desde 2026-1
 ![GitHub Insights - Android App](assets/cap4/github_insights_android_sprint2.png)
 ![GitHub Insights - Flutter App](assets/cap4/github_insights_flutter_sprint2.png)
 
+### 4.2.2. Sprint 3
+
+El Sprint 3 completa los reportes de mantenimiento y la gestión de suscripción del Product Backlog en la aplicación Android y en la aplicación Flutter, y reemplaza la cola offline basada en DataStore por una base de datos local Room (SQLite). Con esto, las acciones que un técnico realiza sin conexión y las órdenes de trabajo que consulta quedan guardadas en el dispositivo y se sincronizan cuando regresa la red.
+
+El alcance del sprint son las 10 historias de usuario asignadas al Sprint 3 en el Product Backlog (34 Story Points), más tareas técnicas que no dependen de una historia: la migración a Room, los deep links de las notificaciones push, la refactorización de la arquitectura de la app Flutter, las pruebas automatizadas del backend y las correcciones del AV2 (portada y diagrama C4). El trabajo se organizó con GitFlow en los tres repositorios, con una rama `feature/` o `fix/` por tarea y Conventional Commits en cada mensaje.
+
+### 4.2.3.1. Sprint Planning 3
+
+* **Sprint #:** 3
+* **Date:** 2026-11-16
+* **Location:** Virtual (Discord)
+* **Prepared By:** Aiquipa Poma, Sebastian Andres
+* **Attendees:** Aiquipa Poma, Sebastian Andres / Choy Robles, Vanessa May Lang / Valverde Portuguez, Natalia Ximena
+* **Sprint Goal:**
+  - **Our focus is on** completing maintenance reporting and subscription management for Maintenance Managers on both mobile apps, and on making offline work order management durable on the Technician's device.
+  - **We believe it delivers** decision-ready availability and performance data to Maintenance Managers and uninterrupted work order handling to Technicians without connectivity.
+  - **This will be confirmed when** a manager can compare asset availability, export the report as CSV and review subscription usage and plan changes, and when a technician can start and complete a work order offline, restart the app, and see it synced once the connection returns.
+* **Sprint 3 Velocity:** 34 Story Points
+* **Sum of Story Points:** 34 Story Points (US-14: 5, TS-07: 5, US-15: 5, US-16: 3, US-12: 2, US-13: 3, US-17: 3, TS-09: 3, US-18: 2, US-19: 3)
+
+### 4.2.3.2. Aspect Leaders and Collaborators (LACX Matrix)
+
+En el Sprint 3 se consideran seis aspectos: el Landing Page, los Web Services del backend, la aplicación Android (Kotlin), la aplicación Flutter, la validación y las pruebas, y el informe con sus artefactos. Este último se agrega porque el TB2 exige corregir la carátula y el diagrama C4 del AV2.
+
+| Team Member (Last Name, First Name) | GitHub Username | Landing Page (L/C) | Backend Web Services (L/C) | Android App — Kotlin (L/C) | Flutter App (L/C) | Validation & Testing (L/C) | Report & Artifacts (L/C) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Aiquipa Poma, Sebastian Andres | S-aiquipa | L | L | L | L | L | L |
+| Choy Robles, Vanessa May Lang | VMLCR | — | — | — | — | — | — |
+| Valverde Portuguez, Natalia Ximena | NatValverde15 | — | — | — | — | — | — |
+
+### 4.2.3.3. Sprint Backlog 3
+
+El objetivo del Sprint 3 es entregar reportes de disponibilidad y desempeño, gestión de suscripción y administración de activos para el Jefe de Mantenimiento, y volver duradero el trabajo offline del Técnico. Se asignan 10 historias de usuario (34 Story Points) y 10 tareas adicionales que no dependen de una historia.
+
+La siguiente captura muestra el tablero del Sprint 3 en Trello, con las tareas organizadas por estado (To-do, In-Process, To-Review y Done).
+
+![Tablero del Sprint 3 en Trello](assets/cap4/sprint3/sprint3-backlog-trello.png)
+
+*Figura. Tablero del Sprint 3 en Trello. Enlace público: (https://trello.com/invite/b/6aadc4483d2842e7b775c223/ATTI70216e52023a7c3de8fed1ec18f6956cE6A813DF/product-backlog-predictivetech-sprint-3)*
+
+| Sprint # | User Story Id | User Story Title | Work-Item Id | Work-Item Title | Description | Estimation (Hours) | Assigned To | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | US-14 | Consultar historial de fallas y disponibilidad de un activo | TK-23 | Android app: availability and failure history screen | Screen that shows an asset's failure history and availability percentage for a selectable period, consuming the reports endpoint. | 8 | Aiquipa P. | Done |
+| 3 | US-14 | Consultar historial de fallas y disponibilidad de un activo | TK-24 | Flutter app: asset reports screen | Reports screen for the Maintenance Manager with the same availability data, connected to the backend. | 6 | Aiquipa P. | Done |
+| 3 | TS-07 | Cálculo de disponibilidad histórica de activos | TK-25 | Backend: tests for availability and report export | Unit and controller tests for AvailabilityCalculatorTest, ReportsControllerTest and ReportCsvAssemblerTest. | 6 | Aiquipa P. | Done |
+| 3 | US-15 | Generar reporte comparativo de desempeño entre activos | TK-26 | Android app: asset comparison screen | Screen that compares availability and performance between selected assets. | 6 | Aiquipa P. | Done |
+| 3 | US-16 | Exportar reporte histórico de mantenimiento | TK-27 | Android app: CSV export | Export the report as CSV with CsvFileSaver: MediaStore on Android 10+, app-specific storage on Android 8 to 9. | 6 | Aiquipa P. | Done |
+| 3 | US-12 | Editar ficha de un activo existente | TK-28 | Flutter app: asset edit screen | Edit form with preloaded data; the asset code is not editable. | 4 | Aiquipa P. | Done |
+| 3 | US-13 | Dar de baja un activo del monitoreo | TK-29 | Flutter app: asset deactivation and backend test | Deactivation with confirmation and handling of open work orders; AssetDeactivationTest in the backend. | 5 | Aiquipa P. | Done |
+| 3 | US-17 | Actualizar plan de suscripción según volumen de activos | TK-30 | Android app: plan change screen | Screen to upgrade or downgrade the subscription plan according to the number of assets. | 6 | Aiquipa P. | Done |
+| 3 | US-17 | Actualizar plan de suscripción según volumen de activos | TK-31 | Flutter app: subscription screens | Usage, plan change and expiry notice screens for the Maintenance Manager. | 6 | Aiquipa P. | Done |
+| 3 | TS-09 | Validación de límite de plan de suscripción | TK-32 | Backend: plan change validation tests | SubscriptionPlanChangeTest: a downgrade below current usage returns 409. | 4 | Aiquipa P. | To-Review |
+| 3 | US-18 | Consultar consumo actual de la suscripción | TK-33 | Android app: subscription usage screen | Screen that shows registered assets against the plan limit. | 4 | Aiquipa P. | Done |
+| 3 | US-19 | Recibir notificación de vencimiento de suscripción | TK-34 | Android app: expiry notice and backend job test | Expiry screen in the app; SubscriptionExpiryNoticeJobTest for the notice job. | 5 | Aiquipa P. | Done |
+| 3 | — | Tareas adicionales (US-28, mejora de la entrega anterior) | TK-35 | Android app: Room persistence for offline work | Replace the DataStore queue and the in-memory cache with Room (SQLite): tables pending_operations and work_orders, synced in batches of up to 100 operations. | 10 | Aiquipa P. | Done |
+| 3 | — | Tareas adicionales (US-28) | TK-36 | Android app: offline work order list from Room cache | The list falls back to the Room cache when the network fails and applies pending operations to the cached status. | 6 | Aiquipa P. | Done |
+| 3 | — | Tareas adicionales (US-10) | TK-37 | Android app: technician name and date format | Show the assigned technician's name and format dates in local time on the work order screens. | 2 | Aiquipa P. | Done |
+| 3 | — | Tareas adicionales (TS-08) | TK-38 | Android app: deep links from push notifications | Opening a push notification navigates to the related alert or work order. | 5 | Aiquipa P. | Done |
+| 3 | US-05, US-07, US-08, US-10 | Paridad en Flutter de historias del Sprint 2 | TK-39 | Flutter app: alert detail, work order creation and assignment | Alert detail, work order creation from an alert and assignment to a technician in the Flutter app. | 8 | Aiquipa P. | Done |
+| 3 | — | Tareas adicionales (arquitectura) | TK-40 | Flutter app: application layer, Riverpod and secure session store | Refactor to Clean Architecture with an application layer, Riverpod state management and secure session storage. | 8 | Aiquipa P. | Done |
+| 3 | — | Tareas adicionales (trazabilidad) | TK-41 | Backend: tag TS-02, TS-04 and TS-09 in Javadoc | Document which classes implement each technical story. | 3 | Aiquipa P. | To-do |
+| 3 | — | Tareas adicionales (calidad) | TK-42 | Android app: instrumented tests for Room | androidTest with a file-backed database to prove persistence across process death. | 6 | Aiquipa P. | To-do |
+| 3 | — | Correcciones del informe y artefactos | TK-43 | Report corrections: cover and C4 diagram | Fix the cover; add the Room (SQLite) container, Spring Boot and PostgreSQL on Railway, and both mobile apps to the C4 diagrams. | 8 | Aiquipa P. | To-do |
+| 3 | — | Distribución de la app | TK-44 | Firebase App Distribution | Build the release APK, upload it to Firebase App Distribution and invite testers. | 6 | Aiquipa P. | Done |
+
+### 4.2.3.4. Development Evidence for Sprint Review
+
+El Sprint 3 se implementó en los tres repositorios de la organización PredictiveTech y se documentó en el repositorio del informe. Cada tarea tuvo su propia rama, con nombre `feature/`, `fix/`, `refactor/` o `test/` según el tipo de cambio, y se integró a `develop` al terminar. La única excepción es la corrección de lint de `CsvFileSaver.kt`, que se hizo directamente en `develop`. En la app Android, la migración a Room (TK-35) y las correcciones posteriores de la lista offline (TK-36) son los cambios de mayor impacto. En la app Flutter, el avance principal es la capa de aplicación con Riverpod (TK-40) sobre la que se construyeron los flujos y pantallas del Sprint 3.
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+| --- | --- | --- | --- | --- |
+| predictivemaintain-android-app | feature/room-offline-persistence | 004bbf4 | feat(sync): migrate offline queue and work order cache to Room (US-28) | 2026-11-23 |
+| predictivemaintain-android-app | feature/reports-sprint3 | f553bd4 | feat(reports): add availability, comparison and export screens (US-14, US-15, US-16) | 2026-11-23 |
+| predictivemaintain-android-app | feature/subscription-sprint3 | 55911fc | feat(subscription): add usage, plan change and expiry screens (US-17, US-18, US-19) | 2026-11-23 |
+| predictivemaintain-android-app | fix/fcm-deep-links | a38f4f3 | fix(notifications): add deep links from push notifications to alerts and work orders | 2026-11-23 |
+| predictivemaintain-android-app | develop | c60f9eb | fix(reports): annotate MediaStore path with @RequiresApi to satisfy lint | 2026-11-30 |
+| predictivemaintain-android-app | fix/offline-work-order-list | 5c82b33 | fix(sync): serve work order list from Room cache when offline | 2026-12-01 |
+| predictivemaintain-android-app | fix/offline-work-order-list | 95462e1 | fix(work-orders): show assigned technician name and format dates | 2026-12-01 |
+| predictivemaintain_flutter_app | refactor/clean-architecture-foundation | 3f62bdf | refactor(architecture): add application layer, Riverpod and secure session store | 2026-11-24 |
+| predictivemaintain_flutter_app | feature/alert-workorder-flows | 64538b3 | feat(workflows): add alert detail, work order creation and assignment flows (US-05, US-07, US-08, US-10) | 2026-11-24 |
+| predictivemaintain_flutter_app | feature/reports-subscription-flutter | 5f03b6e | feat(sprint3): add asset management, reports, subscription and profile screens (US-12 to US-19, US-23) | 2026-11-24 |
+| predictivemaintain-backend | test/sprint3-coverage | 4def35a | test(sprint3): add coverage for reports, subscription and sync; update README | 2026-11-24 |
+
+### 4.2.3.5. Testing Suite Evidence for Sprint Review
+
+En el Sprint 3 el backend suma 24 archivos de pruebas nuevos (commit `4def35a`) que cubren reportes, suscripción y sincronización offline, y la app Android agrega pruebas para la lista de órdenes de trabajo servida desde la base de datos Room y la app Flutter alcanza 118 pruebas. Además, el 2026-12-01 se ejecutó una prueba manual del flujo offline en un emulador Pixel 8 con la API 35, inspeccionando la base de datos con Database Inspector.
+
+#### Backend (predictivemaintain-backend)
+
+Pruebas unitarias con JUnit 5. Estas son las clases principales agregadas en el commit `4def35a`:
+
+| Test Class | What it verifies |
+| --- | --- |
+| AvailabilityCalculatorTest | Cálculo de disponibilidad histórica de un activo (TS-07, US-14) |
+| OeeCalculatorTest | Cálculo de OEE de un activo |
+| ReportsControllerTest | Endpoints de reportes: disponibilidad, comparación y exportación (US-14, US-15, US-16) |
+| ReportCsvAssemblerTest | Armado del archivo CSV del reporte histórico (US-16) |
+| SubscriptionPlanChangeTest | Cambio de plan, incluida la respuesta 409 al bajar de plan por debajo del consumo actual (US-17, TS-09) |
+| SubscriptionExpiryNoticeJobTest | Tarea programada que genera el aviso de vencimiento (US-19) |
+| SyncOperationProcessorTest | Procesamiento de operaciones offline: APPLIED, ALREADY_APPLIED, SUPERSEDED y REJECTED (US-28) |
+| AssetDeactivationTest | Baja lógica de un activo y manejo de órdenes abiertas (US-13) |
+| ReadingIngestionGuardsTest | Validaciones en la ingesta de lecturas de sensores (TS-01) |
+
+Los 24 archivos nuevos y la actualización del README están en la rama `test/sprint3-coverage`.
+
+#### Android App Kotlin (predictivemaintain-android-app)
+
+Pruebas unitarias con JUnit 4 y kotlinx-coroutines-test. Para la corrección de la lista offline (TK-36) se agregaron cuatro pruebas, que verifican lo siguiente:
+
+- La lista toma las órdenes del caché Room cuando el repositorio devuelve un error de red.
+- Un refresco fallido no borra ni sobrescribe las filas del caché.
+- Una orden con una operación COMPLETE en cola aparece como Completed en la lista.
+- Cada fallo offline al iniciar o completar una orden termina en una operación en cola.
+
+#### Flutter App (predictivemaintain_flutter_app)
+
+La suite de la app Flutter pasó de 5 pruebas en el Sprint 2 a 118 en el Sprint 3, con 0 fallos (`flutter test`), y `flutter analyze` no reporta problemas.
+
+#### Pruebas manuales del flujo offline (US-28)
+
+Se verificó la persistencia en Room con el rol Técnico, en modo avión, sobre una orden asignada.
+
+| # | Caso | Resultado |
+| --- | --- | --- |
+| 1 | Iniciar una orden sin conexión | La tabla `pending_operations` registra una fila de tipo START y el banner indica 1 acción pendiente. Aprobado |
+| 2 | Cerrar la app a la fuerza y abrirla otra vez sin conexión | La orden sigue visible en la lista como In progress y la fila START permanece. Aprobado |
+| 3 | Completar la orden sin conexión y sin foto | Se agrega una fila COMPLETE con el resumen, y el detalle muestra Completed con el aviso de guardado en el dispositivo. Aprobado |
+| 4 | Restablecer la conexión | La tabla queda vacía y la orden figura como Completed en el servidor. Aprobado |
+| 5 | Completar una orden con foto adjunta sin conexión | La app informa que la foto no puede subirse y pide quitarla para completar offline. Limitación conocida |
+
+#### Pruebas manuales del build de release (Android)
+
+El 2026-12-04 se compiló el APK de release con `./gradlew assembleRelease`, firmado con un keystore propio y sin minificación, y se probó en el emulador Pixel 8 con la API 35 contra el backend de Railway.
+
+| # | Caso | Resultado |
+| --- | --- | --- |
+| 1 | Generar una alerta con el simulador de máquinas, crear la orden de trabajo y asignarla a un técnico | Aprobado |
+| 2 | Flujo offline con Room: iniciar y completar una orden en modo avión, cerrar la app y reabrirla | Aprobado |
+| 3 | Pantallas de consumo y cambio de plan de la suscripción | Aprobado |
+| 4 | Exportar el reporte en CSV desde la comparación de activos | Aprobado. El archivo `maintenance-history_2026-11-04_2026-12-04.csv` se guarda en Descargas, con encabezados y los eventos de los activos seleccionados |
+| 5 | Tocar la notificación push de una alerta con la app abierta, en segundo plano y cerrada | Aprobado. En los tres casos abre el detalle de la alerta (TK-38) |
+
+
+
+#### Commits de pruebas
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+| --- | --- | --- | --- | --- |
+| predictivemaintain-backend | test/sprint3-coverage | 4def35a | test(sprint3): add coverage for reports, subscription and sync; update README | 2026-11-24 |
+| predictivemaintain-android-app | fix/offline-work-order-list | 5c82b33 | fix(sync): serve work order list from Room cache when offline | 2026-12-01 |
+
+### 4.2.3.6. Execution Evidence for Sprint Review
+
+El recorrido del Sprint 3 muestra los reportes y la suscripción en la app Android con la cuenta de Jefe de Mantenimiento, y el trabajo offline del Técnico con la base de datos Room visible en el inspector. Las capturas se tomaron con datos reales del backend desplegado en Railway.
+
+![Android: comparación de desempeño entre activos (US-15)](assets/cap4/sprint3/evidencia_sprint3_01.jpeg)
+
+*Evidencia 1. Android: comparación de desempeño entre activos (US-15). Cuenta: Jefe.*
+
+![Android: disponibilidad e historial de fallas de un activo (US-14)](assets/cap4/sprint3/evidencia_sprint3_02.jpeg)
+
+*Evidencia 2. Android: disponibilidad e historial de fallas de un activo (US-14). Cuenta: Jefe.*
+
+![Android: exportación del reporte en CSV, menú de compartir (US-16)](assets/cap4/sprint3/evidencia_sprint3_03.jpeg)
+
+*Evidencia 3. Android: exportación del reporte en CSV, menú de compartir (US-16). Cuenta: Jefe.*
+
+![Android: consumo actual de la suscripción (US-18)](assets/cap4/sprint3/evidencia_sprint3_04.jpeg)
+
+*Evidencia 4. Android: consumo actual de la suscripción (US-18). Cuenta: Jefe.*
+
+![Android: cambio de plan (US-17)](assets/cap4/sprint3/evidencia_sprint3_05.jpeg)
+
+*Evidencia 5. Android: cambio de plan (US-17). Cuenta: Jefe.*
+
+![Android: orden In progress sin conexión, con el banner de acción pendiente y el nombre del técnico (US-28, TK-37)](assets/cap4/sprint3/evidencia_sprint3_08.jpeg)
+
+*Evidencia 8. Android: orden In progress sin conexión, con el banner de acción pendiente y el nombre del técnico (US-28, TK-37). Cuenta: Técnico.*
+
+![Android: tabla `pending_operations` con las filas START y COMPLETE en Database Inspector](assets/cap4/sprint3/evidencia_sprint3_09.jpeg)
+
+*Evidencia 9. Android: tabla `pending_operations` con las filas START y COMPLETE en Database Inspector. Cuenta: Técnico.*
+
+![Android: carpeta `databases` del dispositivo con `predictivemaintain.db`, `-shm` y `-wal` en Device Explorer](assets/cap4/sprint3/evidencia_sprint3_10.jpeg)
+
+*Evidencia 10. Android: carpeta `databases` del dispositivo con `predictivemaintain.db`, `-shm` y `-wal` en Device Explorer. Cuenta: Técnico.*
+
+![Android: después de cerrar la app a la fuerza, la orden sigue visible en la lista sin conexión (TK-36)](assets/cap4/sprint3/evidencia_sprint3_11.jpeg)
+
+*Evidencia 11. Android: después de cerrar la app a la fuerza, la orden sigue visible en la lista sin conexión (TK-36). Cuenta: Técnico.*
+
+![Android: aviso de que la foto no puede subirse sin conexión](assets/cap4/sprint3/evidencia_sprint3_12.jpeg)
+
+*Evidencia 12. Android: aviso de que la foto no puede subirse sin conexión. Cuenta: Técnico.*
+
+![Android: al reconectar, tabla `pending_operations` vacía y orden en Completed](assets/cap4/sprint3/evidencia_sprint3_13.jpeg)
+
+*Evidencia 13. Android: al reconectar, tabla `pending_operations` vacía y orden en Completed. Cuenta: Técnico.*
+
+![Android: alerta abierta al tocar la notificación push (TK-38)](assets/cap4/sprint3/evidencia_sprint3_14.jpeg)
+
+*Evidencia 14. Android: alerta de PUMP-001 abierta directamente al tocar la notificación push (TK-38). Cuenta: Jefe.*
+
+![Flutter: lista de activos con acceso a Comparar activos y navegación inferior](assets/cap4/sprint3/evidencia_flutter_06.jpeg)
+
+*Evidencia 15. Flutter: lista de activos con acceso a Comparar activos y las pestañas Activos, Alertas, Órdenes, Suscripción y Perfil. Cuenta: Jefe.*
+
+
+### 4.2.3.7. Services Documentation Evidence for Sprint Review
+
+Los endpoints del Sprint 3 corresponden a los reportes de mantenimiento, la gestión de suscripción y la sincronización de órdenes de trabajo offline. Todos están documentados con OpenAPI y se pueden probar en Swagger UI:
+
+- Swagger UI: https://predictivemaintain-backend-production.up.railway.app/swagger-ui/index.html
+- OpenAPI spec: https://predictivemaintain-backend-production.up.railway.app/v3/api-docs
+- Repositorio: https://github.com/PredictiveTech/predictivemaintain-backend
+
+Los parámetros y los campos exactos de cada response están en el OpenAPI spec; las tablas siguientes resumen el contrato de cada grupo.
+
+#### Reports - Disponibilidad, comparación y exportación
+
+| Endpoint | Verbo | Ruta | Parámetros | Response |
+| --- | --- | --- | --- | --- |
+| Consultar disponibilidad e historial de fallas (US-14, TS-07) | GET | /api/v1/reports/availability | Activo y rango de fechas | 200 con la disponibilidad del activo y sus intervalos de inactividad |
+| Comparar desempeño entre activos (US-15) | GET | /api/v1/reports/comparison | Activos seleccionados y rango de fechas | 200 con las métricas de cada activo para compararlos |
+| Exportar reporte histórico (US-16) | GET | /api/v1/reports/history/export | Rango de fechas | 200 con un archivo CSV |
+| Calcular OEE de un activo | GET | /api/v1/reports/oee | Activo y rango de fechas | 200 con el cálculo de OEE |
+
+#### Subscription - Consumo, cambio de plan y vencimiento
+
+| Endpoint | Verbo | Ruta | Parámetros | Response |
+| --- | --- | --- | --- | --- |
+| Consultar planes disponibles (US-17) | GET | /api/v1/plans | Ninguno | 200 con la lista de planes |
+| Consultar consumo actual y vencimiento (US-18, US-19) | GET | /api/v1/subscription | Ninguno | 200 con el plan actual, los activos usados frente al límite, la fecha de renovación y los indicadores `nearLimit` y `expiresSoon` |
+| Cambiar plan de suscripción (US-17, TS-09) | PUT | /api/v1/subscription/plan | Body: plan elegido | 200 con la suscripción actualizada. 409 si el plan nuevo tiene una capacidad menor que el consumo actual |
+| Consultar facturas | GET | /api/v1/invoices | Ninguno | 200 con la lista de facturas |
+
+#### Sync - Sincronización offline (/api/v1/sync/work-orders)
+
+El protocolo no cambió en el Sprint 3. La app Android ahora arma el lote desde la tabla `pending_operations` de Room.
+
+| Endpoint | Verbo | Ruta | Parámetros | Response |
+| --- | --- | --- | --- | --- |
+| Sincronizar acciones en cola | POST | /api/v1/sync/work-orders | Body: lote de hasta 100 operaciones del usuario realizadas sin conexión | 200 con el resultado de cada operación: APPLIED, ALREADY_APPLIED, SUPERSEDED o REJECTED |
+
+Commit de documentación del Sprint 3 en el backend: `4def35a`, que actualiza el README en la rama `test/sprint3-coverage`.
+
+### 4.2.3.8. Software Deployment Evidence for Sprint Review
+
+En el Sprint 3 el backend y el Landing Page continúan desplegados, y la app Android se distribuye mediante Firebase App Distribution (TK-44). El 2026-12-04 se integró `develop` a `main` en los tres repositorios de código; en el backend, el merge es el commit `cd94f14`.
+
+**Backend.** Sigue desplegado en Railway con PostgreSQL 16 y redespliegue automático en cada push a `main`.
+
+- URL de producción: https://predictivemaintain-backend-production.up.railway.app
+- Health check: https://predictivemaintain-backend-production.up.railway.app/actuator/health
+- Swagger UI: https://predictivemaintain-backend-production.up.railway.app/swagger-ui/index.html
+
+**Landing Page.** Continúa desplegado en GitHub Pages.
+
+**Firebase Cloud Messaging.** El proyecto `predictivemaintain-be84b` sigue enviando las notificaciones push a la app Android. Las credenciales de servicio permanecen solo como variable de entorno en Railway.
+
+**Aplicación Android (Kotlin).** El APK de release se genera con `./gradlew assembleRelease`, firmado con un keystore propio cuyas credenciales se leen del archivo `gradle.properties` personal y no del repositorio. La minificación (R8) permanece desactivada. Antes de distribuirlo se validó en el emulador Pixel 8 con la API 35 (ver 4.2.3.5). El 2026-12-04 se subió a Firebase App Distribution como versión 1.0 (1), con la nota "Versión final del Sprint 3" y un tester invitado.
+
+![Release 1.0 (1) en Firebase App Distribution](assets/cap4/sprint3/firebase_app_distribution.png)
+
+*Figura. Release 1.0 (1) de la app Android en Firebase App Distribution, con un tester invitado.*
+
+
+
+### 4.2.3.9. Team Collaboration Insights during Sprint
+
+Resumen de commits a `develop` por repositorio durante el Sprint 3 (desde el 2026-11-16), obtenido con `git log` y `git shortlog -sn`:
+
+Los conteos no incluyen los commits de merge. Los siete commits de la app Android incluyen los dos de la rama `fix/offline-work-order-list`, integrada a `develop` el 2026-12-04.
+
+![Contributors del repositorio predictivemaintain-backend](assets/cap4/sprint3/insights_backend.png)
+
+*Figura. Contributors del backend durante el Sprint 3.*
+
+![Contributors del repositorio predictivemaintain-android-app](assets/cap4/sprint3/insights_android.png)
+
+*Figura. Contributors de la app Android durante el Sprint 3.*
+
+![Contributors del repositorio predictivemaintain_flutter_app](assets/cap4/sprint3/insights_flutter.png)
+
+*Figura. Contributors de la app Flutter durante el Sprint 3.*
+
 
 ## 4.3. Validation Interviews
 
